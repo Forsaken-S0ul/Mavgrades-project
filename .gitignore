@@ -1,0 +1,4 @@
+mavgrades
+*.o
+*.d
+*.tar.gz
