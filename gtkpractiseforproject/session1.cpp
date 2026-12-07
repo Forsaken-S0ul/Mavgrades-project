@@ -12,7 +12,7 @@ int main (int argc, char *argv[])
 
          Gtk::Window window;  //create a window (the actual display)
          //set window properties that are by deafult available in gtk
-         window.set_title("Student Grade Explorer");
+         window.set_title("Student Search");
          window.set_default_size(800,500);
 
          Gtk::Box root(Gtk::ORIENTATION_VERTICAL,10);
@@ -24,9 +24,29 @@ int main (int argc, char *argv[])
          root.pack_start(increaseButton, Gtk::PACK_SHRINK);
          root.pack_start(decreaseButton, Gtk::PACK_SHRINK);
          window.add(root);
+         int counter = 0;
+         increaseButton.signal_clicked().connect([&counter,&counterLabel]{
+                
+                counter++;
+                counterLabel.set_text(
+                "Counter: " + std::to_string(counter)
+                );
+         });
+         decreaseButton.signal_clicked().connect([&counter,&counterLabel]{
+            counter--;
+            counterLabel.set_text(
+                "Counter: " + std::to_string(counter)
+            );
+         });
 
-
+            window.show_all(); //this is display all the buttopns in the window not on by deafult
          //run the application
+
+
+     
+
+
+
         return app->run(window); //accesses the runmethod through pointer
 
 };
